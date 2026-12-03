@@ -1,0 +1,77 @@
+'use strict';
+function friendly(action,j,budget,symbol){
+ if(action==='knowledge_demo'||action==='knowledge_history'){const m=n=>Number(n).toFixed(2);const rows=j.rows||[j];return rows.map(r=>[r.market||symbol,'Started: $'+m(r.start),'Experimental net: $'+m(r.final.net),'Net after extra cost allowance: $'+m(r.final.stress_net),'Selected practice balance: $'+m(r.selected_ending),'Configurations tested: '+r.configurations,'Passed selection: '+r.eligible,'Candidate: '+r.candidate,'Final decision: '+r.decision,'Real money spent: NO'].join('\n')).join('\n\n')+'\n'+j.note;}
+
+ if(action==='historical_v34'){const m=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD'});const f=j.final;return ['HISTORICAL PRACTICE — '+symbol,'Started with: '+m(j.start),'Net money won: '+m(Math.max(0,f.net)),'Net money lost: '+m(Math.max(0,-f.net)),'Trading costs (already included): '+m(f.fees),'Experimental ending money: '+m(f.ending),'Selected practice balance: '+m(j.selected_ending),'Rejected individual configurations: '+j.rejected_count,'Best candidate: '+j.candidate,'Final decision: '+j.decision,'Daily prices: '+j.days,'Worst decline: '+f.drawdown.toFixed(2)+'%','Real money used: NO',j.note].join('\n');}
+
+ if(action==='reverse_demo'){const money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD'});return ['PRACTICE ONLY — NOT REAL MONEY','Decision: '+j.decision,'Best candidate: '+j.candidate,'Started with: '+money(j.start),'Average money won: '+money(j.final.gross_gains/j.cases),'Average money lost: '+money(j.final.gross_losses/j.cases),'Candidate test balance: '+money(j.ending),'Selected strategy balance: '+money(j.qualified?j.ending:j.start),'Winning markets: '+j.final.wins+' / '+j.cases,'Losing markets: '+j.final.losses+' / '+j.cases,'Configurations tested: '+j.candidates.length,'Passed initial checks: '+j.eligible,j.warning,'Full candidate details are in the raw results.'].join('\n');}
+
+ if(action==='universal_demo') return 'UNIVERSAL LAB — '+j.warning+'\nSelected: '+(j.selected.join(', ')||'None — cash')+'\nFinal qualification: '+(j.qualified?'PASS (synthetic only)':'REJECTED')+'\n'+['combined','passive'].map(k=>k+': '+JSON.stringify(j[k],null,2)).join('\n')+'\nAll candidate training and validation results:\n'+j.candidates.map(x=>x.name+' | valves '+x.protected+' | training '+x.training.mean_return_pct.toFixed(3)+'% | validation '+x.validation.mean_return_pct.toFixed(3)+'% | validation drawdown '+x.validation.max_drawdown_pct.toFixed(3)+'%').join('\n');
+ if(action==='all_results_demo'){const m=x=>'$'+x.toFixed(2);return ['ALL WINS AND LOSSES — '+j.warning,'Strategy outcomes: '+j.wins+' wins, '+j.losses+' losses, '+j.flat+' flat','Gross gains: '+m(j.gross_wins),'Gross losses: '+m(j.gross_losses),'Net across independent markets: '+m(j.net),'Average change per market: '+m(j.average_change),'Average ending balance: '+m(j.average_ending),'Combined market outcomes: '+j.portfolio_wins+' wins, '+j.portfolio_losses+' losses, '+j.portfolio_flat+' flat','Best market: '+m(j.best)+' | Worst market: '+m(j.worst),...j.details.map(r=>r.strategy+' | Tesla '+r.tesla+' | Wins '+r.wins+' | Losses '+r.losses+' | Flat '+r.flat+' | Gains '+m(r.gross_wins)+' | Losses '+m(r.gross_losses)+' | Net '+m(r.net))].join('\n');}
+ if(action==='ensemble_demo'){const fmt=x=>`Average return ${x.mean_return_pct.toFixed(4)}% | Dollar change $${(budget*x.mean_return_pct/100).toFixed(2)} | Drawdown upper bound ${x.drawdown_upper_bound_pct.toFixed(4)}% | Wins ${x.wins}/${x.cases}`;return 'COMBINED STRATEGIES — '+j.warning+'\nSelected: '+(j.selected.join(', ')||'None qualified')+'\nCombined: '+(j.combined?fmt(j.combined):'Not run')+'\nPassive benchmark: '+fmt(j.baseline)+'\nPassed final test: '+(j.passed?'YES (synthetic only)':'NO')+'\nCandidate checks:\n'+j.details.map(x=>x.strategy+' | Tesla '+x.tesla+' | qualified '+x.qualified+' | training '+fmt(x.training)+' | validation '+fmt(x.validation)).join('\n');}
+ if(action==='quantum_fibonacci_demo'){return 'QUANTUM FIBONACCI — '+j.warning+'\n'+['fibonacci','baseline'].map(k=>k+': average return '+j[k].mean_return_pct.toFixed(4)+'% | average dollar change $'+(budget*j[k].mean_return_pct/100).toFixed(2)+' | worst drawdown '+j[k].max_drawdown_pct.toFixed(4)+'% | wins '+j[k].wins+'/'+j.cases+' | losses '+j[k].losses+' | trades '+j[k].trades).join('\n')+'\nQualification: '+(j.passed?'PASS (synthetic only)':'REJECTED');}
+ if(action==='quantum_calculus_demo'){return 'QUANTUM ALGEBRA AND CALCULUS — '+j.warning+'\n'+['calculus','baseline'].map(k=>k+': average return '+j[k].mean_return_pct.toFixed(4)+'% | average dollar change $'+(budget*j[k].mean_return_pct/100).toFixed(2)+' | worst drawdown '+j[k].max_drawdown_pct.toFixed(4)+'% | wins '+j[k].wins+'/'+j.cases+' | losses '+j[k].losses+' | trades '+j[k].trades).join('\n')+'\nQualification: '+(j.passed?'PASS (synthetic only)':'REJECTED');}
+ if(action==='quantum_forecast_demo'){return 'QUANTUM FORECAST LAB — '+j.warning+'\n'+['protected','baseline'].map(k=>k+': average return '+j[k].mean_return_pct.toFixed(4)+'% | average dollar change $'+(budget*j[k].mean_return_pct/100).toFixed(2)+' | worst drawdown '+j[k].max_drawdown_pct.toFixed(4)+'% | wins '+j[k].wins+'/'+j.cases+' | losses '+j[k].losses+' | mean reserve $'+j[k].mean_reserve.toFixed(2)+' | Brier score '+j[k].brier.toFixed(4)).join('\n')+'\nSuperior result: '+(j.passed?'YES (synthetic only)':'NO');}
+ if(action==='masters_demo'&&Array.isArray(j.results)){return "MASTER INVESTOR TEST — synthetic only\n"+j.warning+"\n\n"+j.results.map(x=>`${x.strategy} | Tesla filter: ${x.tesla_inspired_filter?"ON":"OFF"}\nAverage return: ${x.mean_return_pct}% | Average dollar change: $${(budget*x.mean_return_pct/100).toFixed(2)}\nMaximum drawdown: ${x.max_drawdown_pct}% | Positive markets: ${x.positive_cases}/${x.cases}`).join("\n\n");}
+ const money=n=>Number.isFinite(Number(n))?'$'+Number(n).toFixed(2):'Unavailable';
+ function sim(x){const delta=x.ending_equity-budget;return `You started with ${money(budget)} in pretend money.\nYou finished with ${money(x.ending_equity)}.\n${delta>0?'You earned '+money(delta):delta<0?'You lost '+money(-delta):'Your money stayed the same.'}\n${x.executions===0?'No trades were made.':x.executions+' simulated trade executions occurred.'}\nThe largest decline from a previous high was ${x.max_drawdown_pct}%. No real money was used.`;}
+ if(j.tesla){return `TESLA VALVE EXPERIMENT
+Configurations: ${j.count}
+Final: ${JSON.stringify(j.final)}
+Baseline: ${JSON.stringify(j.baseline)}
+Validation: ${JSON.stringify(j.validation)}
+Settings: ${j.settings}
+Passed: ${j.passed} (synthetic only)`;}
+ if(j.directional){const f=j.final,b=j.baseline;return `ADAPTIVE DIRECTIONAL VALVES
+Starting money: ${money(budget)}. Tested ${j.count} configurations.
+Adaptive average ending money: ${money(budget*(1+f.mean/100))}; fixed comparison: ${money(budget*(1+b.mean/100))}.
+Adaptive winning markets: ${f.wins}; losing markets: ${f.losses}; out of ${f.cases}.
+Largest decline: ${f.drawdown.toFixed(2)}%; fixed comparison: ${b.drawdown.toFixed(2)}%.
+Mode changes: ${f.switches}; trade executions: ${f.trades}.
+Average locked reserve: ${money(f.reserve)} (not net profit).
+${j.passed?'Passed experimental gates only.':'Rejected: did not meet all profitability and protection gates.'}
+Synthetic prices only. No real orders or guaranteed profits.`;}
+ if(j.loss_lab){const f=j.final,b=j.baseline;return `MILLION LOSS-VALVE LABORATORY
+Possible configurations: ${j.space.toLocaleString()}; actually searched: ${j.count}.
+Simulations: ${j.evaluations}.
+Same independent test markets for both strategies: ${f.cases}.
+Starting money: ${money(budget)}.
+Baseline average ending money: ${money(budget*(1+b.mean/100))}; new candidate: ${money(budget*(1+f.mean/100))}.
+Baseline losing markets: ${b.losses}; candidate: ${f.losses}.
+Baseline largest decline: ${b.drawdown.toFixed(2)}%; candidate: ${f.drawdown.toFixed(2)}%.
+Candidate worst ending money: ${money(budget*(1+f.worst/100))}.
+Candidate winning markets: ${f.wins}; trade executions: ${f.trades}.
+${j.passed?'Passed experimental gates only.':'Rejected: protection or profitability requirements not met.'}
+Synthetic prices only; no real orders. A reserve is not net profit.`;}
+ if(j.evolution){const f=j.final;return `NATURE-INSPIRED VALVE SEARCH
+Possible settings: ${j.space.toLocaleString()}
+Actually tested: ${j.count} unique combinations; ${j.evaluations} simulations.
+Independent final test: ${f.wins} winning and ${f.losses} losing markets out of ${f.cases}.
+Average ending money: ${money(budget*(1+f.mean/100))}
+Worst ending money: ${money(budget*(1+f.worst/100))}
+Average locked reserve: ${money(f.reserve)}
+Largest decline: ${f.drawdown.toFixed(2)}%
+${j.passed?'Candidate passed practice gates.':'Candidate rejected; keep practice money in cash.'}
+Synthetic prices only. Locked reserve is not net profit. No real orders.`;}
+ if(j.valve)return 'ONE-WAY PROFIT VALVE — FREE PRACTICE\n'+Object.entries(j.runs).map(([name,x])=>`${name} (separate test)\nStarted: ${money(x.start)}\nLocked profit reserve: ${money(x.reserve)}\nRemaining trading cash: ${money(x.trading_cash)}\nTotal money: ${money(x.total)}\nNet ${x.net<0?'loss':'gain'}: ${money(Math.abs(x.net))}\nReserve transfers: ${x.events.filter(e=>e.locked>0).length}`).join('\n\n')+'\n\nThe reserve cannot be reinvested during a test. Total money can still fall. Each test starts fresh; no actual funds or orders.';
+ if(j.discovery){const f=j.final;return `STRATEGY DISCOVERY LABORATORY
+Tested ${j.count} trading variations.
+Training: ${j.training_cases} markets; validation: ${j.validation_cases}; final test: ${j.test_cases}.
+
+TOP TRAINING CANDIDATES (average profit or loss on validation)
+`+j.leaderboard.map((x,i)=>`${i+1}. ${x.training.name}: ${money(budget*x.validation.mean/100)} average change; ${x.validation.losses} losing markets out of ${x.validation.cases}.`).join('\n')+`\n\nFINAL TEST: ${f.name}\nAverage ending money: ${money(budget*(1+f.mean/100))}\nWorst ending money: ${money(budget*(1+f.worst/100))}\nWinning markets: ${f.wins}; losing markets: ${f.losses}; unchanged: ${f.cases-f.wins-f.losses}.\n${j.passed?'Candidate passed these practice tests only.':'No candidate passed all protection requirements. Keep practice money in cash.'}\nSynthetic prices, not real market evidence. No orders placed. Future losses are possible.`;}
+ if(j.selected){const x=j.holdout;return `MONEY PROTECTOR TEST\n${sim(x)}\n\n${j.selected==='cash'?'None of the tested trading strategies met our strict practice requirements. The program kept the money in cash. This earns no trading profit.':'Selected experimental strategy: '+j.selected+'.'}\n${j.holdout_pass?'The separate test met the practice loss target.':'The separate test failed. Do not enable this strategy.'}\nKeeping cash would have finished with ${money(j.cash.ending_equity)}.\nNo real orders were placed. Future results may differ.`;}
+ if(j.original&&j.guardian){let d=j.guardian.ending_equity-j.original.ending_equity;return 'OLD STRATEGY\n'+sim(j.original)+'\n\nGUARDIAN STRATEGY\n'+sim(j.guardian)+'\n\n'+(d>0?'Guardian finished with '+money(d)+' more.':d<0?'Guardian finished with '+money(-d)+' less.':'Both finished with the same amount.')+' This test alone does not predict future performance.';}
+ if(typeof j.ending_equity==='number')return sim(j);
+ if(action==='guardian_review')return `${symbol}: ${j.signal==='SELL REVIEW'?'Warning: the model detected signs of possible weakness. Review your position.':'No strong exit warning from this model. Continue monitoring.'}\nThis is an experimental signal, not a prediction or automatic order.`;
+ if(action==='account')return `Your practice account responded. Status: ${j.status}.\nCash: ${money(j.cash)}. Total account value: ${money(j.equity)}. Buying power: ${money(j.buying_power)}.\nThese are broker paper balances, not your separate simulation budget.`;
+ if(action==='positions')return j.length?j.map(x=>`${x.symbol}: holding worth ${money(x.market_value)}. ${Number(x.unrealized_pl)<0?'Current unrealized loss':'Current unrealized gain'}: ${money(Math.abs(Number(x.unrealized_pl)))}.`).join('\n'):'You have no open practice positions.';
+ if(action==='scan')return j.length?j.map(x=>`${x.symbol}: last daily close ${money(x.close)}. ${x.candidate?'Potential discount detected; further research needed.':'Does not meet the current bargain rule.'}`).join('\n')+'\nA lower price is not proof of a bargain. No orders placed.':'No usable stock data returned.';
+ if(action==='ai_review')return 'Independent AI opinion (may be incorrect):\n'+j.review;
+ if(['buy','sell'].includes(action))return 'Paper order status: '+j.status+'. Check your broker order history. Submission does not mean execution.';
+ return 'Operation completed. Open Advanced details for the full response.';
+}
+function friendlyError(s){if(/Broker HTTP 401/i.test(s))return 'Alpaca rejected the keys. Open the paper dashboard, copy the matching ID and secret again, and test. If you regenerated keys, the old pair may no longer work.';if(/Broker HTTP 403/i.test(s))return 'Alpaca denied access. Check paper account permissions and market data access; contact Alpaca support if needed.';if(/Broker HTTP 429/i.test(s))return 'Too many requests. Wait before trying again.';if(/Broker unavailable|Broker HTTP 5/i.test(s))return 'Alpaca or the network is unavailable. Check internet and broker status. For orders, check order history before retrying.';if(/paper credentials/i.test(s))return 'Connect your Alpaca practice account first. Open the account setup section, paste your paper API key (starts with PK) and secret key, then press Test connection. Free crash tests do not need keys.';if(/consent/i.test(s))return 'AI review is optional. Check the permission box only if you agree to send synthetic results and accept possible charges.';if(/API key/i.test(s))return 'Check your selected AI provider and its separate API key. You can skip this paid feature.';return 'The operation could not finish. '+s+' If you attempted an order, check your broker before retrying.';}
+if(typeof module!=='undefined')module.exports={friendly,friendlyError};
+
+window.addEventListener('DOMContentLoaded',()=>{const b=document.getElementById('load_portraits');if(!b)return;b.addEventListener('click',async()=>{b.disabled=true;const status=document.getElementById('portrait_status');status.textContent='Loading public portraits…';let count=0;await Promise.all(Array.from(document.querySelectorAll('.investor-card')).map(async card=>{try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+card.dataset.person,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});if(!r.ok)return;const d=await r.json();const u=new URL(d.thumbnail.source);if(u.protocol!=='https:'||u.hostname!=='upload.wikimedia.org')return;const img=new Image();img.alt=card.querySelector('strong').textContent;img.referrerPolicy='no-referrer';await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=u.href;setTimeout(reject,12000);});card.querySelector('.investor-avatar').replaceChildren(img);count++;}catch(e){}}));status.textContent=count+' of 10 portraits loaded. Initials indicate unavailable photos. Photo credits and licensing are available via the biography image page.';b.disabled=false;});b.click();});

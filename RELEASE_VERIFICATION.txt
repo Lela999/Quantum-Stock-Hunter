@@ -1,0 +1,7 @@
+PUBLIC V41 RELEASE VERIFICATION
+Local scan: no apparently real brokerage credentials or email addresses found in published source files.
+Targeted V41 report is included as V41_TEST_RESULTS.txt.
+Independent check before public release: python -m unittest -q test_v41 test_micro test_awareness test_galactic test_historical test_knowledge test_v35
+Result: Ran 41 tests in 4.575 seconds; 37 passed, 3 errors, 1 failure.
+Legacy tests for removed strategy actions galactic_history, historical_v34 and knowledge_history error as expected under intentional V41 quarantine. Legacy test_v35 expects different text for rejected purchase.
+Not verified: Windows execution, public deployment, real broker connectivity, consistent historical profitability.

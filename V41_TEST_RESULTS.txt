@@ -1,0 +1,103 @@
+test_history (test_v41.Pruning.test_history) ... ok
+test_no_trade (test_v41.Pruning.test_no_trade) ... ok
+test_pool (test_v41.Pruning.test_pool) ... ok
+test_retired (test_v41.Pruning.test_retired) ... ok
+test_accounting (test_micro.MicroTests.test_accounting) ... ok
+test_deterministic (test_micro.MicroTests.test_deterministic) ... ok
+test_dispatch (test_micro.MicroTests.test_dispatch) ... ok
+test_flat (test_micro.MicroTests.test_flat) ... ok
+test_high_fee (test_micro.MicroTests.test_high_fee) ... ok
+test_invalid (test_micro.MicroTests.test_invalid) ... ok
+test_live_keys_rejected (test_micro.MicroTests.test_live_keys_rejected) ... ok
+test_bad_inputs (test_awareness.AwarenessTests.test_bad_inputs) ... ok
+test_consent (test_awareness.AwarenessTests.test_consent) ... ok
+test_cost (test_awareness.AwarenessTests.test_cost) ... ok
+test_demo (test_awareness.AwarenessTests.test_demo) ... ok
+test_endpoint (test_awareness.AwarenessTests.test_endpoint) ... ok
+test_live_cannot_buy (test_awareness.AwarenessTests.test_live_cannot_buy) ... ok
+test_market (test_awareness.AwarenessTests.test_market) ... ok
+test_paper_rejected (test_awareness.AwarenessTests.test_paper_rejected) ... ok
+test_snapshot (test_awareness.AwarenessTests.test_snapshot) ... ok
+test_volatility (test_awareness.AwarenessTests.test_volatility) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.119s
+
+OK
+JavaScript syntax PASS
+Python compilation PASS
+{
+  "rows": [
+    {
+      "market": "rising",
+      "start": 5.0,
+      "net": 0,
+      "ending": 5.0,
+      "wins": 0,
+      "losses": 0,
+      "costs": 0,
+      "trades": 0,
+      "drawdown": 0,
+      "qualified": false,
+      "selected": 5.0,
+      "candidate": "None",
+      "tested": 0,
+      "eligible": 0,
+      "decision": "Keep practice cash"
+    },
+    {
+      "market": "falling",
+      "start": 5.0,
+      "net": 0,
+      "ending": 5.0,
+      "wins": 0,
+      "losses": 0,
+      "costs": 0,
+      "trades": 0,
+      "drawdown": 0,
+      "qualified": false,
+      "selected": 5.0,
+      "candidate": "None",
+      "tested": 0,
+      "eligible": 0,
+      "decision": "Keep practice cash"
+    },
+    {
+      "market": "sideways",
+      "start": 5.0,
+      "net": 0,
+      "ending": 5.0,
+      "wins": 0,
+      "losses": 0,
+      "costs": 0,
+      "trades": 0,
+      "drawdown": 0,
+      "qualified": false,
+      "selected": 5.0,
+      "candidate": "None",
+      "tested": 0,
+      "eligible": 0,
+      "decision": "Keep practice cash"
+    },
+    {
+      "market": "crash",
+      "start": 5.0,
+      "net": 0,
+      "ending": 5.0,
+      "wins": 0,
+      "losses": 0,
+      "costs": 0,
+      "trades": 0,
+      "drawdown": 0,
+      "qualified": false,
+      "selected": 5.0,
+      "candidate": "None",
+      "tested": 0,
+      "eligible": 0,
+      "decision": "Keep practice cash"
+    }
+  ],
+  "retained": 0,
+  "removed": 24,
+  "note": "Only configurations profitable in all four training and validation markets remain eligible. Fresh markets are research only."
+}
